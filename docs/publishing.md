@@ -62,7 +62,7 @@ F5 起一个扩展宿主窗口，跑一遍主流程：
 npx @vscode/vsce package
 ```
 
-产出 `weread-moyu-0.2.0.vsix`（约 3 MB / 142 个文件）。检查包里没有多余文件：
+产出 `weread-moyu-0.2.1.vsix`（约 2.9 MB / 143 个文件）。检查包里没有多余文件：
 
 ```bash
 npx @vscode/vsce ls
@@ -77,7 +77,7 @@ npx @vscode/vsce ls
 本地安装验证：
 
 ```bash
-code --install-extension weread-moyu-0.2.0.vsix
+code --install-extension weread-moyu-0.2.1.vsix
 ```
 
 ## 4. 发布

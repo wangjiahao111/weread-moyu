@@ -2,7 +2,7 @@
 	"name": "weread-moyu",
 	"displayName": "微信读书 · 状态栏摸鱼",
 	"description": "在 VS Code 侧边栏看书架、在状态栏读正文。支持整本缓存、多格式导出（md/txt/html/epub/json）与本地 txt/md 阅读。",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"publisher": "wangjiahao111",
 	"author": {
 		"name": "wangjiahao111"

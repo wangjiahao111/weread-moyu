@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] - 2026-12-01
+
+### 修复
+
+- **发布标识对齐**：`publisher` 改为 `wangjiahao111`，与市场发布者 ID 一致；补上 `author`、`galleryBanner`，以及 `repository` / `homepage` / `bugs` 三个仓库字段。
+- **README 相对链接恢复**：有了 `repository` 之后，`docs/internals.md` 与 `LICENSE` 不再需要写成纯文本，恢复成可点击链接。
+- **工作区信任声明**：新增 `capabilities.untrustedWorkspaces`，避免在 VS Code「受限模式」下被静默拦截却不给原因。
+
+> 功能与 0.2.0 完全一致，本次只改发布元数据。0.2.0 一经上传即锁定，故以补丁版本重新发布。
+
 ## [0.2.0] - 2026-12-01
 
 ### 新增
