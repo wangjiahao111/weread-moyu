@@ -13,6 +13,14 @@
 		"color": "#1f2430",
 		"theme": "dark"
 	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/wangjiahao111/weread-moyu.git"
+	},
+	"homepage": "https://github.com/wangjiahao111/weread-moyu#readme",
+	"bugs": {
+		"url": "https://github.com/wangjiahao111/weread-moyu/issues"
+	},
 	"engines": {
 		"vscode": "^1.85.0"
 	},

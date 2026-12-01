@@ -217,7 +217,7 @@
 
 ## 技术细节
 
-正文是怎么取到、怎么解密、怎么保证一章不少字的，写在插件目录下的 `docs/internals.md`（VS Code 里按 `Ctrl+P` 输入 `docs/internals.md` 即可打开），包含踩过的几个坑：后半章被判乱码、前半章被当成标题切掉、缺字 `□` 的来源。
+正文是怎么取到、怎么解密、怎么保证一章不少字的，写在 **[docs/internals.md](docs/internals.md)** 里（也可在 VS Code 里按 `Ctrl+P` 输入 `docs/internals.md` 打开），包含踩过的几个坑：后半章被判乱码、前半章被当成标题切掉、缺字 `□` 的来源。
 
 ## 已知限制
 
@@ -229,4 +229,4 @@
 
 ## 许可证
 
-MIT（见插件目录下的 `LICENSE`）
+[MIT](LICENSE)

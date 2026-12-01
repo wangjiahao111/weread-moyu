@@ -7,7 +7,7 @@
 | 位置 | 现状 | 要改成 |
 | --- | --- | --- |
 | `package.json` → `publisher` | `wangjiahao111` | 你在 [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) 创建的 publisher ID，**必须完全一致** |
-| `package.json` → `repository` | 缺失 | 你的 Git 仓库地址（缺失只会警告，但 README 里的相对链接会失效） |
+| `package.json` → `repository` | `https://github.com/wangjiahao111/weread-moyu.git` | 已填。README 里的 `docs/internals.md`、`LICENSE` 相对链接依赖它才能解析 |
 | `package.json` → `displayName` | `微信读书 · 状态栏摸鱼` | ⚠️ 见下方「品牌风险」，建议改成不含第三方商标的名字 |
 | `LICENSE` | MIT / wangjiahao111 | 确认署名 |
 
@@ -59,8 +59,7 @@ F5 起一个扩展宿主窗口，跑一遍主流程：
 ## 3. 打包
 
 ```bash
-# 还没填 repository 时加 --allow-missing-repository 绕过告警（只影响 README 里的相对链接检查）
-npx @vscode/vsce package --allow-missing-repository
+npx @vscode/vsce package
 ```
 
 产出 `weread-moyu-0.2.0.vsix`（约 3 MB / 142 个文件）。检查包里没有多余文件：
