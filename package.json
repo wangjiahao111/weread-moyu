@@ -1,0 +1,379 @@
+{
+	"name": "weread-moyu",
+	"displayName": "微信读书 · 状态栏摸鱼",
+	"description": "在 VS Code 侧边栏看书架、在状态栏读正文。支持整本缓存、多格式导出（md/txt/html/epub/json）与本地 txt/md 阅读。",
+	"version": "0.2.0",
+	"publisher": "wangjiahao111",
+	"author": {
+		"name": "wangjiahao111"
+	},
+	"license": "MIT",
+	"icon": "media/icon.png",
+	"galleryBanner": {
+		"color": "#1f2430",
+		"theme": "dark"
+	},
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"微信读书",
+		"weread",
+		"摸鱼",
+		"读书",
+		"状态栏",
+		"阅读器",
+		"reader",
+		"epub",
+		"txt",
+		"novel"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": false,
+			"description": "需要在本地启动 Chrome/Edge 取正文并写入缓存目录，必须在受信任的工作区运行。"
+		},
+		"virtualWorkspaces": false
+	},
+	"main": "./out/extension.js",
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "weread.login",
+				"title": "微信读书: 登录 / 重新登录",
+				"icon": "$(account)",
+				"category": "微信读书"
+			},
+			{
+				"command": "weread.loginQr",
+				"title": "微信读书: 扫码登录"
+			},
+			{
+				"command": "weread.loginPaste",
+				"title": "微信读书: 粘贴 Cookie 登录"
+			},
+			{
+				"command": "weread.logout",
+				"title": "微信读书: 退出登录"
+			},
+			{
+				"command": "weread.refreshShelf",
+				"title": "微信读书: 刷新书架",
+				"icon": "$(refresh)"
+			},
+			{
+				"command": "weread.continueReading",
+				"title": "微信读书: 继续上次阅读",
+				"icon": "$(play)"
+			},
+			{
+				"command": "weread.toggleReading",
+				"title": "微信读书: 继续 / 停止阅读",
+				"icon": "$(debug-stop)"
+			},
+			{
+				"command": "weread.openLocal",
+				"title": "微信读书: 打开本地文件阅读（txt / md）",
+				"icon": "$(file-text)"
+			},
+			{
+				"command": "weread.openProgress",
+				"title": "微信读书: 从云端进度继续（定章定页）",
+				"icon": "$(history)"
+			},
+			{
+				"command": "weread.revealProgress",
+				"title": "微信读书: 在目录里定位到读到的位置",
+				"icon": "$(target)"
+			},
+			{
+				"command": "weread.cacheBook",
+				"title": "微信读书: 缓存整本到本地",
+				"icon": "$(cloud-download)"
+			},
+			{
+				"command": "weread.exportCachedBook",
+				"title": "微信读书: 导出为文件（Markdown / TXT / HTML / EPUB / JSON）",
+				"icon": "$(export)"
+			},
+			{
+				"command": "weread.cacheStats",
+				"title": "微信读书: 查看本地缓存占用"
+			},
+			{
+				"command": "weread.auditCache",
+				"title": "微信读书: 体检缓存（找出乱码章 / 字数不符章）"
+			},
+			{
+				"command": "weread.nextPage",
+				"title": "微信读书: 下一页"
+			},
+			{
+				"command": "weread.prevPage",
+				"title": "微信读书: 上一页"
+			},
+			{
+				"command": "weread.nextChapter",
+				"title": "微信读书: 下一章"
+			},
+			{
+				"command": "weread.prevChapter",
+				"title": "微信读书: 上一章"
+			},
+			{
+				"command": "weread.stopReading",
+				"title": "微信读书: 停止阅读"
+			},
+			{
+				"command": "weread.manageKeybindings",
+				"title": "微信读书: 快捷键设置",
+				"icon": "$(keyboard)"
+			},
+			{
+				"command": "weread.help",
+				"title": "微信读书: 使用说明",
+				"icon": "$(question)"
+			},
+			{
+				"command": "weread.debugApi",
+				"title": "微信读书: 诊断接口（输出原始响应）"
+			},
+			{
+				"command": "weread.dumpPage",
+				"title": "微信读书: 诊断正文（导出当前页 HTML）"
+			},
+			{
+				"command": "weread.dumpChapter",
+				"title": "微信读书: 导出当前章解码结果（排查正文错位）"
+			},
+			{
+				"command": "weread.decodeClipboard",
+				"title": "微信读书: 解码剪贴板里的章节密文"
+			},
+			{
+				"command": "weread.showLog",
+				"title": "微信读书: 打开日志面板"
+			}
+		],
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "weread",
+					"title": "微信读书",
+					"icon": "media/book.svg"
+				}
+			]
+		},
+		"views": {
+			"weread": [
+				{
+					"id": "weread.shelf",
+					"name": "书架"
+				}
+			]
+		},
+		"viewsWelcome": [
+			{
+				"view": "weread.shelf",
+				"contents": "还没有登录微信读书。\n[登录微信读书](command:weread.login)\n[打开本地文件阅读](command:weread.openLocal)\n[看使用说明](command:weread.help)"
+			}
+		],
+		"menus": {
+			"view/title": [
+				{
+					"command": "weread.login",
+					"when": "view == weread.shelf",
+					"group": "navigation@0"
+				},
+				{
+					"command": "weread.refreshShelf",
+					"when": "view == weread.shelf",
+					"group": "navigation@1"
+				},
+				{
+					"command": "weread.continueReading",
+					"when": "view == weread.shelf",
+					"group": "navigation@2"
+				},
+				{
+					"command": "weread.openProgress",
+					"when": "view == weread.shelf",
+					"group": "navigation@3"
+				},
+				{
+					"command": "weread.openLocal",
+					"when": "view == weread.shelf",
+					"group": "navigation@4"
+				},
+				{
+					"command": "weread.manageKeybindings",
+					"when": "view == weread.shelf",
+					"group": "1_setup@1"
+				},
+				{
+					"command": "weread.help",
+					"when": "view == weread.shelf",
+					"group": "1_setup@2"
+				},
+				{
+					"command": "weread.logout",
+					"when": "view == weread.shelf",
+					"group": "9_account@1"
+				}
+			],
+			"view/item/context": [
+				{
+					"command": "weread.revealProgress",
+					"when": "view == weread.shelf && viewItem == wereadBook",
+					"group": "1_reading@1"
+				},
+				{
+					"command": "weread.openProgress",
+					"when": "view == weread.shelf && viewItem == wereadBook",
+					"group": "1_reading@2"
+				},
+				{
+					"command": "weread.cacheBook",
+					"when": "view == weread.shelf && viewItem == wereadBook",
+					"group": "2_cache@1"
+				},
+				{
+					"command": "weread.exportCachedBook",
+					"when": "view == weread.shelf && viewItem == wereadBook",
+					"group": "2_cache@2"
+				}
+			],
+			"explorer/context": [
+				{
+					"command": "weread.openLocal",
+					"when": "resourceExtname == .txt || resourceExtname == .md",
+					"group": "navigation@9"
+				}
+			],
+			"editor/title/context": [
+				{
+					"command": "weread.openLocal",
+					"when": "resourceExtname == .txt || resourceExtname == .md",
+					"group": "1_weread@1"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "weread.nextPage",
+				"key": "alt+]"
+			},
+			{
+				"command": "weread.prevPage",
+				"key": "alt+["
+			},
+			{
+				"command": "weread.nextChapter",
+				"key": "shift+alt+]"
+			},
+			{
+				"command": "weread.prevChapter",
+				"key": "shift+alt+["
+			},
+			{
+				"command": "weread.toggleReading",
+				"key": "shift+alt+r"
+			},
+			{
+				"command": "weread.openLocal",
+				"key": "shift+alt+o"
+			},
+			{
+				"command": "weread.exportCachedBook",
+				"key": "shift+alt+e"
+			}
+		],
+		"configuration": {
+			"title": "微信读书",
+			"properties": {
+				"weread.pageSize": {
+					"type": "number",
+					"default": 58,
+					"minimum": 20,
+					"maximum": 200,
+					"description": "状态栏每页显示的字数。"
+				},
+				"weread.autoAdvanceSeconds": {
+					"type": "number",
+					"default": 0,
+					"minimum": 0,
+					"maximum": 3600,
+					"description": "自动翻页间隔（秒），0 表示不自动翻页。"
+				},
+				"weread.browserChannel": {
+					"type": "string",
+					"enum": [
+						"auto",
+						"chrome",
+						"msedge"
+					],
+					"default": "auto",
+					"description": "抓取正文时使用的本地浏览器内核。auto 会依次尝试 Chrome、Edge。"
+				},
+				"weread.showProgressInStatusBar": {
+					"type": "boolean",
+					"default": true,
+					"description": "在状态栏文字后附带章节与页码进度。"
+				},
+				"weread.prefetchDelayMs": {
+					"type": "number",
+					"default": 1200,
+					"minimum": 300,
+					"maximum": 10000,
+					"description": "「缓存整本」时每章之间的间隔（毫秒）。调小更快但更容易触发风控，不建议低于 800。"
+				},
+				"weread.exportFormat": {
+					"type": "string",
+					"enum": [
+						"markdown",
+						"text",
+						"html",
+						"epub",
+						"json"
+					],
+					"enumDescriptions": [
+						"Markdown（.md）",
+						"纯文本（.txt）",
+						"单文件 HTML（.html）",
+						"EPUB 电子书（.epub）",
+						"JSON（.json）"
+					],
+					"default": "markdown",
+					"description": "导出时默认选中的格式（上次用过的格式会优先排在列表第一位）。"
+				},
+				"weread.exportChapterNumber": {
+					"type": "boolean",
+					"default": true,
+					"description": "导出文件里在每章标题前加目录序号（1. 2. 3.），便于对照原书目录。"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"compile": "tsc -p .",
+		"watch": "tsc -w -p .",
+		"icon": "node scripts/make-icon.js",
+		"test": "tsc -p . && node test/decode.test.js && node test/cache.test.js && node test/shelf.test.js && node test/api.test.js && node test/auth.test.js && node test/local.test.js && node test/keybindings.test.js && node test/activate.test.js",
+		"package": "npx @vscode/vsce package"
+	},
+	"dependencies": {
+		"playwright-core": "^1.49.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20.14.0",
+		"@types/vscode": "^1.85.0",
+		"typescript": "^5.6.3"
+	},
+	"private": false
+}

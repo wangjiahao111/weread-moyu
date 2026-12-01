@@ -1,0 +1,16 @@
+# 源码与开发文件不进安装包（docs/internals.md 保留：README 里提到它）
+src/**
+test/**
+scripts/**
+samples/**
+docs/publishing.md
+.vscode/**
+.vscode-test/**
+tsconfig.json
+**/*.ts
+**/*.map
+**/.DS_Store
+.gitignore
+package-lock.json
+node_modules/.cache/**
+node_modules/.package-lock.json
